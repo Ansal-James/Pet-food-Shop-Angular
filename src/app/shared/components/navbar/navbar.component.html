@@ -1,0 +1,32 @@
+<!-- Navigation -->
+<nav>
+  <div class="logo">🐾 PawStore</div>
+
+  <ul class="nav-links">
+    <li><a routerLink="/pages/home" routerLinkActive="active">Home</a></li>
+    <li><a routerLink="/products/list" routerLinkActive="active">Products</a></li>
+
+<li class="dropdown">
+  <a class="dropdown-toggle">Categories ▾</a>
+  <ul class="dropdown-menu">
+    <li><a [routerLink]="['/products/category', 'dog-food']">Dog Food 🐕</a></li>
+    <li><a [routerLink]="['/products/category', 'cat-food']">Cat Food 🐈</a></li>
+    <li><a [routerLink]="['/products/category', 'bird-food']">Bird Food 🐦</a></li>
+    <li><a [routerLink]="['/products/category', 'fish-food']">Fish Food 🐟</a></li>
+  </ul>
+</li>
+
+    <li><a routerLink="/pages/about" routerLinkActive="active">About</a></li>
+    <li><a routerLink="/pages/contact" routerLinkActive="active">Contact</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <button (click)="goToCart()">🛒</button>
+    <button (click)="viewProfile()">👤</button>
+    <button *ngIf="!isLoggedIn" routerLink="/auth/login"> Login</button>
+    <button *ngIf="isLoggedIn" (click)="logout()"> Logout</button>
+    
+  </div>
+
+  <button class="mobile-menu">☰</button>
+</nav>

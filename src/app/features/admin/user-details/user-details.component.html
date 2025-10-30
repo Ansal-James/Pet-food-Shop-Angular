@@ -1,0 +1,18 @@
+
+<H1>User Details</H1>
+<div *ngIf="user">
+  <h3>First Name : {{ user.firstName }}</h3>
+  <h3>Last Name : {{ user.lastName }}</h3>
+  <h3>Email: {{ user.email }}</h3>
+<!-- 
+  <h3>Order Details (Dummy)</h3>
+  <ul>
+    <li *ngFor="let order of dummyOrders">{{ order }}</li>
+  </ul> -->
+
+  <button (click)="back()">Back</button>
+</div>
+
+<div *ngIf="!user">
+  <p>User not found.</p>
+</div>

@@ -1,0 +1,45 @@
+
+<nav class="admin-nav">
+  <a routerLink="/admin/dashboard">Dashboard</a>
+  <a routerLink="/admin/products">Products</a>
+  <a routerLink="/admin/users">Users</a>
+</nav>
+
+
+<div class="dashboard-container">
+  <h1>🐾 Admin Dashboard</h1>
+
+  <div class="stats-cards">
+    <div class="card stat">
+      <h2>{{ totalProducts }}</h2>
+      <p>Total Products</p>
+    </div>
+
+    <div class="card stat">
+      <h2>{{ totalUsers }}</h2>
+      <p>Registered Users</p>
+    </div>
+  </div>
+
+  <div class="dashboard-sections">
+    <div class="card recent">
+      <h3>📦 Recent Products</h3>
+      <ul>
+        <li *ngFor="let p of recentProducts">
+          <strong>{{ p.name }}</strong> — ₹{{ p.price }} ({{ p.category }})
+        </li>
+      </ul>
+      <a routerLink="/admin/products" class="btn">Manage Products</a>
+    </div>
+
+    <div class="card recent">
+      <h3>👥 Recent Users</h3>
+      <ul>
+        <li *ngFor="let u of recentUsers">
+          <strong>{{ u.firstName }}</strong> — {{ u.email }}
+        </li>
+      </ul>
+      <a routerLink="/admin/users" class="btn">View Users</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="manage-products">
+  <!-- Top Header -->
+  <div class="top-bar">
+    <h2>Manage Products</h2>
+
+    <div class="actions">
+      <!-- Category Filter -->
+      <select [(ngModel)]="selectedCategory" (change)="applyFilter()" class="category-filter">
+        <option value="">All Categories</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+
+      <!-- Add Product -->
+      <button routerLink="/products/manage/add" class="add-btn">+ Add Product</button>
+    </div>
+  </div>
+
+  <!-- Products Table -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Image</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th>Brand</th>
+          <th>Weight</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>SKU</th>
+          <th>Rating</th>
+          <th>Description</th>
+          <th>Actions edit</th>
+          <th>Actions Delete</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let p of filteredProducts">
+          <td>{{ p.id }}</td>
+          <td><img [src]="p.image" alt="{{ p.name }}" class="thumb" /></td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.category }}</td>
+          <td>{{ p.brand }}</td>
+          <td>{{ p.weight }}</td>
+          <td>${{ p.price }}</td>
+          <td>{{ p.stock }}</td>
+          <td>{{ p.sku }}</td>
+          <td>{{ p.rating }}</td>
+          <td class="desc">{{ p.description }}</td>
+          <td>
+            <button (click)="editProduct(p.id!)" class="edit-btn">Edit</button>
+          </td>
+          <td>
+            <button (click)="deleteProduct(p.id!)" class="delete-btn">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- If no products match -->
+    <p *ngIf="filteredProducts.length === 0" class="no-products">
+      No products found for this category.
+    </p>
+  </div>
+</div>

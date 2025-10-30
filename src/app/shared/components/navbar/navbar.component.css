@@ -1,0 +1,128 @@
+        /* Navigation */
+
+        .nav-links a.active {
+          color: #ff6600;
+          font-weight: bold;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #B77466;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #957C62;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #B77466;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-icons button {
+            background: none;
+            border: none;
+            color: #957C62;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .nav-icons button:hover {
+            color: #B77466;
+        }
+         .mobile-menu {
+            display: none;
+        }
+         @media (max-width: 768px) {
+             nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+                background: none;
+                border: none;
+                color: #957C62;
+                font-size: 24px;
+                cursor: pointer;
+            }
+         }
+
+
+         /* Dropdown container */
+.dropdown {
+  position: relative;
+}
+
+/* Dropdown menu (hidden by default) */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border-radius: 6px;
+  display: none; /* hidden initially */
+  min-width: 150px;
+  z-index: 10;
+}
+
+/* Show menu when hovering */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Keep link styles consistent */
+.dropdown-menu li a {
+  display: block;
+  padding: 8px 20px;
+  color: #957C62;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Hover effect on dropdown items */
+.dropdown-menu li a:hover {
+  background: #f5f2ef;
+  color: #B77466;
+}
+
+

@@ -1,0 +1,45 @@
+<app-navbar></app-navbar>
+
+<div class="cart-container" *ngIf="cartItems.length > 0; else emptyCart">
+  <h1 class="cart-title">🛒 Your Shopping Cart</h1>
+
+  <div class="cart-items">
+    <div class="cart-item" *ngFor="let item of cartItems">
+      <img [src]="item.image" [alt]="item.name" class="cart-image" />
+
+      <div class="item-details">
+        <h3 class="item-name">{{ item.name }}</h3>
+        <p class="item-brand">{{ item.brand }}</p>
+        <p class="item-price">₹{{ item.price | number:'1.2-2' }}</p>
+
+        <div class="quantity-controls">
+          <button (click)="decreaseQuantity(item)" class="qty-btn">-</button>
+          <span class="qty">{{ item.quantity }}</span>
+          <button (click)="increaseQuantity(item)" class="qty-btn">+</button>
+        </div>
+
+        <button (click)="removeItem(item.id)" class="remove-btn">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cart-summary">
+    <h3>Total Items: {{ totalCount }}</h3>
+    <h2>Total Price: ₹{{ totalPrice | number:'1.2-2' }}</h2>
+    <div class="summary-buttons">
+      <button class="btn-clear" (click)="clearCart()">🗑 Clear Cart</button>
+      <button class="btn-checkout" routerLink="checkout">Proceed to Checkout →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Empty cart message -->
+<ng-template #emptyCart>
+  <div class="empty-cart">
+    <img src="assets/images/empty-cart.png" alt="Empty Cart" />
+    <h2>Your cart is empty!</h2>
+    <a routerLink="/products/list" class="shop-btn">🛍 Go Shopping</a>
+  </div>
+</ng-template>
+
+<app-footer></app-footer>

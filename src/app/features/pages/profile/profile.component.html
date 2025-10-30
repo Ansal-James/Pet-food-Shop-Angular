@@ -1,0 +1,32 @@
+<div class="profile-container" *ngIf="user">
+  <div class="profile-card">
+    <img
+      src="https://cdn-icons-png.flaticon.com/512/1946/1946429.png"
+      alt="User Avatar"
+      class="profile-avatar"
+    />
+
+    <h2>{{ user.firstName }} {{ user.lastName }}</h2>
+    <p class="email">{{ user.email }}</p>
+
+    <div *ngIf="!editMode" class="profile-details">
+      <button class="edit-btn" (click)="toggleEdit()">✏️ Edit Profile</button>
+      <button class="logout-btn" (click)="logout()">🚪 Logout</button>
+    </div>
+
+    <div *ngIf="editMode" class="edit-section">
+      <input
+        type="text"
+        [(ngModel)]="user.firstName"
+        placeholder="First Name"
+      />
+      <input
+        type="text"
+        [(ngModel)]="user.lastName"
+        placeholder="Last Name"
+      />
+      <button class="save-btn" (click)="saveProfile()">💾 Save</button>
+      <button class="cancel-btn" (click)="toggleEdit()">❌ Cancel</button>
+    </div>
+  </div>
+</div>

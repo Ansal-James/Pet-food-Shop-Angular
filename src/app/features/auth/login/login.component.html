@@ -1,0 +1,59 @@
+<div class="body-sec">
+    <div class="login-container">
+  <div class="login-header">
+    <h1>Welcome Back</h1>
+    <p>Please login to your account</p>
+  </div>
+
+  <!-- Success & Error Messages -->
+  <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+  <form #loginForm="ngForm" (ngSubmit)="onLogin()">
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input 
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Enter your email"
+        [(ngModel)]="email"
+        #emailRef="ngModel"
+        required
+      >
+      <small class="error-text" *ngIf="emailRef.invalid && emailRef.touched">Email is required.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input 
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter your password"
+        [(ngModel)]="password"
+        #passwordRef="ngModel"
+        required
+      >
+      <small class="error-text" *ngIf="passwordRef.invalid && passwordRef.touched">Password is required.</small>
+    </div>
+
+    <div class="forgot-password">
+      <a routerLink="/auth/forgot-password">Forgot Password?</a>
+    </div>
+
+    <button 
+      type="submit" 
+      class="login-button" 
+     
+    >
+      Login
+    </button>
+  </form>
+
+  <div class="register-link">
+    <p>Don't have an account? <a routerLink="/auth/register">Register</a></p>
+  </div>
+</div>
+
+</div>

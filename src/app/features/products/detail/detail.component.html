@@ -1,0 +1,109 @@
+<app-navbar></app-navbar>
+
+<div class="detail-container" *ngIf="product">
+  <div class="product-container">
+    <!-- 🖼️ Image Section -->
+    <div class="image-section">
+      <div class="main-image-wrapper">
+        <img [src]="product.image" [alt]="product.name" class="main-image" id="mainImage">
+        <div class="stock-badge" id="stockBadge">
+          {{ product.stock }} In Stock
+        </div>
+      </div>
+    </div>
+
+    <!-- 🧾 Details Section -->
+    <div class="details-section">
+      <div class="category-tag" id="category">{{ product.category }}</div>
+      <h1 class="product-title" id="productName">{{ product.name }}</h1>
+
+      <!-- ⭐ Rating -->
+      <div class="rating-section">
+        <div class="stars">
+          {{ '★'.repeat(product.rating) }}{{ '☆'.repeat(5 - product.rating) }}
+        </div>
+        <span class="review-count">( {{ product.rating * 50 }} reviews )</span>
+      </div>
+
+      <!-- 💰 Price Section -->
+      <div class="price-section">
+        <span class="current-price" id="price">\${{ product.price }}</span>
+        <span class="original-price">\${{ (product.price * 1.25) | number:'1.2-2' }}</span>
+        <span class="discount-badge">25% OFF</span>
+      </div>
+
+      <!-- 📝 Description -->
+      <p class="description" id="description">
+        {{ product.description || 'No description available.' }}
+      </p>
+
+      <!-- ⚙️ Specs -->
+      <div class="specs-grid">
+        <div class="spec-item">
+          <span class="spec-label">Weight</span>
+          <span class="spec-value" id="weight">{{ product.weight }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Stock Status</span>
+          <span class="spec-value" id="stockStatus">
+            {{ product.stock > 0 ? 'Available' : 'Out of Stock' }}
+          </span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">SKU</span>
+          <span class="spec-value" id="productId">{{ product.sku }}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Brand</span>
+          <span class="spec-value">{{ product.brand }}</span>
+        </div>
+      </div>
+
+      <!-- 📦 Quantity Section -->
+      <div class="quantity-section">
+        <span class="quantity-label">Quantity:</span>
+        <div class="quantity-controls">
+          <button class="qty-btn" (click)="decreaseQty()">-</button>
+          <input 
+            type="number" 
+            class="qty-input" 
+            [value]="quantity" 
+            min="1" 
+            [max]="product.stock" 
+            id="quantity" 
+            readonly
+          >
+          <button class="qty-btn" (click)="increaseQty()">+</button>
+        </div>
+      </div>
+
+      <!-- 🛒 Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn btn-primary" (click)="addToCart()">Add to Cart</button>
+        <button class="btn btn-secondary" (click)="buyNow()">Buy Now</button>
+        <button class="icon-btn" (click)="toggleWishlist()" id="wishlistBtn">
+          {{ isWishlisted ? '❤️' : '♡' }}
+        </button>
+      </div>
+
+      <!-- 🔑 Features Section -->
+      <div class="features-section" *ngIf="features.length > 0">
+        <h3 class="features-title">Key Features</h3>
+        <div class="features-list">
+          <div class="feature-item" *ngFor="let feature of features">
+            <div class="feature-icon">✓</div>
+            <span>{{ feature }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Notification -->
+  <div class="notification" id="notification" *ngIf="showNotification">
+    {{ notificationMessage }}
+  </div>
+</div>
+
+
+<app-footer></app-footer>
