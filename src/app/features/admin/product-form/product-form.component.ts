@@ -1,41 +1,60 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { AdminService } from 'src/app/core/services/admin.service';
-import { Product } from 'src/app/core/models/product.model';
+import { NgForm } from '@angular/forms';
 @Component({
   selector: 'app-product-form',
   templateUrl: './product-form.component.html',
   styleUrls: ['./product-form.component.css'],
 })
-export class ProductFormComponent implements OnInit {
-  product: Product = { id: 0, name: '', category: '', price: 0, image: '',
-     description: '', stock: 0, weight: '', brand: '', sku: '',rating: 0 };
-  
-  isEdit = false;
+export class ProductFormComponent {
+  product = {
+    name: '',
+    image: '',
+    category: '',
+    brand: '',
+    weight: '',
+    price: null,
+    stock: null,
+    sku: '',
+    rating: null,
+    description: ''
+  };
 
-  constructor(
-    private admin: AdminService,
-    private route: ActivatedRoute,
-    private router: Router
-  ) {}
-
-  ngOnInit() {
-    const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      const existing = this.admin.getProductById(+id);
-      if (existing) {
-        this.product = existing;
-        this.isEdit = true;
-      }
+  onFileChange(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.product.image = reader.result as string;
+      };
+      reader.readAsDataURL(file);
     }
   }
 
-  saveProduct() {
-    if (this.isEdit) {
-      this.admin.updateProduct(this.product.id, this.product);
-    } else {
-      this.admin.addProduct(this.product);
+  onSubmit(form: NgForm) {
+    if (form.valid) {
+      // Save to localStorage (or API later)
+      const products = JSON.parse(localStorage.getItem('products') || '[]');
+      products.push({ ...this.product });
+      localStorage.setItem('products', JSON.stringify(products));
+
+      alert('✅ Product saved successfully!');
+      this.resetForm(form);
     }
-    this.router.navigate(['/admin/products']);
+  }
+
+  resetForm(form: NgForm) {
+    form.resetForm();
+    this.product = {
+      name: '',
+      image: '',
+      category: '',
+      brand: '',
+      weight: '',
+      price: null,
+      stock: null,
+      sku: '',
+      rating: null,
+      description: ''
+    };
   }
 }

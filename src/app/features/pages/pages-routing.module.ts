@@ -9,7 +9,7 @@ import { AuthGuard } from 'src/app/core/guards/auth.guard';
 import { AdminDashboardComponent } from '../admin/admin-dashboard/admin-dashboard.component';
 
 const routes: Routes = [
-  { path: 'home', component: HomeComponent, canActivate: [AuthGuard]},
+  { path: 'home', component: HomeComponent},
   { path: 'about', component: AboutComponent },
   { path: 'contact', component: ContactComponent },
   { path: 'cart', component: CartComponent, canActivate: [AuthGuard] },

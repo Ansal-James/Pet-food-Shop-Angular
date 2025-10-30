@@ -52,4 +52,9 @@ export class AdminService {
     const users = this.getAllUsers();
     return users.find((u) => u.id === id);
   }
+  deleteUser(id: number) {
+    let users = this.getAllUsers();
+    users = users.filter((u) => u.id !== id);
+    localStorage.setItem(this.usersKey, JSON.stringify(users));
+  }
 }

@@ -50,8 +50,7 @@ export class ProductListComponent implements OnInit {
 
 
  editProduct(id: number) {
-    this.router.navigate(['/products/manage/edit',id])
-    console.log('Edit product with id:', id);
+    this.router.navigate(['/admin/products/edit', id]);
   }
 
   deleteProduct(id: number) {

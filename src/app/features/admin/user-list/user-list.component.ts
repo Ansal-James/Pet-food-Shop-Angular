@@ -21,6 +21,9 @@ export class UserListComponent implements OnInit {
     this.router.navigate(['/admin/users', id]);
   }
   deleteUser(id: number){
-
+    if(confirm('Are you sure you want to delete this user?')){
+      this.admin.deleteUser(id);
+      this.users = this.admin.getAllUsers(); // Refresh the list
+    }
   }
 }

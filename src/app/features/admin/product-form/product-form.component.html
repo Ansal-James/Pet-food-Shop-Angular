@@ -1,1 +1,162 @@
-<p>product-form works!</p>
+<div class="container">
+  <h1>Create Product</h1>
+
+  <!-- FORM -->
+  <form #productForm="ngForm" (ngSubmit)="onSubmit(productForm)" class="grid" autocomplete="off">
+
+    <!-- Product Name -->
+    <div>
+      <label for="name">Name</label>
+      <input
+        id="name"
+        name="name"
+        type="text"
+        [(ngModel)]="product.name"
+        #name="ngModel"
+        required
+        minlength="3"
+      />
+      <div class="error" *ngIf="name.invalid && name.touched">
+        <small *ngIf="name.errors?.['required']">Name is required.</small>
+        <small *ngIf="name.errors?.['minlength']">Minimum 3 characters.</small>
+      </div>
+    </div>
+
+    <!-- Image -->
+    <div>
+      <label for="image">Image</label>
+      <input
+        id="image"
+        type="file"
+        (change)="onFileChange($event)"
+        accept="image/*"
+      />
+      <div style="margin-top:8px;display:flex;gap:10px;align-items:center">
+        <img *ngIf="product.image" [src]="product.image" class="img-preview" alt="preview" />
+      </div>
+    </div>
+
+    <!-- Category -->
+    <div>
+      <label for="category">Category</label>
+      <select
+        id="category"
+        name="category"
+        [(ngModel)]="product.category"
+        #category="ngModel"
+        required
+      >
+        <option value="">Select category</option>
+        <option>Dog Food</option>
+        <option>Cat Food</option>
+        <option>Fish Food</option>
+        <option>Bird Food</option>
+      </select>
+      <div class="error" *ngIf="category.invalid && category.touched">
+        <small>Category is required.</small>
+      </div>
+    </div>
+
+    <!-- Brand -->
+    <div>
+      <label for="brand">Brand</label>
+      <input
+        id="brand"
+        name="brand"
+        type="text"
+        [(ngModel)]="product.brand"
+      />
+    </div>
+
+    <!-- Weight -->
+    <div>
+      <label for="weight">Weight</label>
+      <input
+        id="weight"
+        name="weight"
+        type="text"
+        [(ngModel)]="product.weight"
+        placeholder="e.g. 500g or 1.5kg"
+      />
+    </div>
+
+    <!-- Price -->
+    <div>
+      <label for="price">Price (₹)</label>
+      <input
+        id="price"
+        name="price"
+        type="number"
+        min="0"
+        step="0.01"
+        [(ngModel)]="product.price"
+        #price="ngModel"
+        required
+      />
+      <div class="error" *ngIf="price.invalid && price.touched">
+        <small *ngIf="price.errors?.['required']">Price is required.</small>
+      </div>
+    </div>
+
+    <!-- Stock -->
+    <div>
+      <label for="stock">Stock</label>
+      <input
+        id="stock"
+        name="stock"
+        type="number"
+        min="0"
+        [(ngModel)]="product.stock"
+        #stock="ngModel"
+        required
+      />
+      <div class="error" *ngIf="stock.invalid && stock.touched">
+        <small>Stock is required.</small>
+      </div>
+    </div>
+
+    <!-- SKU -->
+    <div>
+      <label for="sku">SKU</label>
+      <input
+        id="sku"
+        name="sku"
+        type="text"
+        [(ngModel)]="product.sku"
+      />
+      <div class="tiny">Auto-generated but editable.</div>
+    </div>
+
+    <!-- Rating -->
+    <div>
+      <label for="rating">Rating (0–5)</label>
+      <input
+        id="rating"
+        name="rating"
+        type="number"
+        min="0"
+        max="5"
+        step="0.1"
+        [(ngModel)]="product.rating"
+      />
+    </div>
+
+    <!-- Description -->
+    <div class="span-full">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        [(ngModel)]="product.description"
+        placeholder="Short product description..."
+      ></textarea>
+    </div>
+
+    <!-- Actions -->
+    <div class="span-full actions">
+      <button type="submit" [disabled]="productForm.invalid">Save Product</button>
+      <button type="button" (click)="resetForm(productForm)" class="secondary">Reset</button>
+    </div>
+
+  </form>
+</div>

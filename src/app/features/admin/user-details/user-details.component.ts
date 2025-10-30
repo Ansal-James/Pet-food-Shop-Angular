@@ -10,11 +10,11 @@ import { User } from 'src/app/core/models/user.model';
 })
 export class UserDetailsComponent implements OnInit {
   user?: User;
-  // dummyOrders: string[] = [
-  //   'Dog Food - 5kg Bag - ₹1200',
-  //   'Cat Treats - 500g - ₹400',
-  //   'Fish Flakes - 250g - ₹300',
-  // ];
+  dummyOrders: string[] = [
+    'Dog Food - 5kg Bag - ₹1200',
+    'Cat Treats - 500g - ₹400',
+    'Fish Flakes - 250g - ₹300',
+  ];
 
   constructor(private admin: AdminService, private route: ActivatedRoute, private router: Router) {}
 

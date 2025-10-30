@@ -1,12 +1,14 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { HomeComponent } from './features/pages/home/home.component';
 
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'pages/home',
+    redirectTo: 'home',
     pathMatch: 'full'
   },
+  { path: 'home', component: HomeComponent },
   {
     path: 'auth',
     loadChildren: () =>
@@ -33,7 +35,7 @@ const routes: Routes = [
       import('./features/admin/admin.module').then(m => m.AdminModule)
   },
   // Wildcard route
-  { path: '**', redirectTo: 'pages/home' }
+  { path: '**', redirectTo: 'home' }
 ];
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
