@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './features/pages/home/home.component';
-
+import { AdminGuard } from './core/guards/admin.guard';
 const routes: Routes = [
   {
     path: '',
@@ -29,11 +29,11 @@ const routes: Routes = [
     loadChildren: () =>
       import('./features/pages/pages.module').then(m => m.PagesModule)
   },
-    {
-    path: 'admin',
-    loadChildren: () =>
-      import('./features/admin/admin.module').then(m => m.AdminModule)
-  },
+{
+  path: 'admin',
+  canActivate: [AdminGuard],
+  loadChildren: () => import('./features/admin/admin.module').then(m => m.AdminModule)
+},
   // Wildcard route
   { path: '**', redirectTo: 'home' }
 ];

@@ -5,7 +5,7 @@ import { DetailComponent } from './detail/detail.component';
 import { AuthGuard } from 'src/app/core/guards/auth.guard';
 
 const routes: Routes = [
-  { path: 'list', component: ListComponent },
+  { path: '', component: ListComponent },
   { path: 'category/:category', component: ListComponent },
   { path: ':id', component: DetailComponent}
 ];

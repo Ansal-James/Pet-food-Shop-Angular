@@ -15,7 +15,8 @@ export class RegisterComponent {
     firstName: '',
     lastName: '',
     email: '',
-    password: ''
+    password: '',
+    
   };
 
   confirmPassword: string = '';
@@ -53,6 +54,7 @@ export class RegisterComponent {
     }
 
     // Save user
+    this.user.registeredDate = new Date().toISOString();
     const isRegistered = this.authService.signup(this.user);
     
 

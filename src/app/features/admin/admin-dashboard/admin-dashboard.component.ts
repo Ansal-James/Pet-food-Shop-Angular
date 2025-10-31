@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { AdminService } from 'src/app/core/services/admin.service';
 import { Product } from 'src/app/core/models/product.model';
 import { User } from 'src/app/core/models/user.model';
+import { AuthService } from 'src/app/core/services/auth.service';
+import { Route, Router } from '@angular/router';
 
 @Component({
   selector: 'app-admin-dashboard',
@@ -26,5 +28,6 @@ export class AdminDashboardComponent implements OnInit {
     this.recentProducts = allProducts.slice(-5).reverse();
     this.recentUsers = allUsers.slice(-5).reverse();
   }
+
 }
 

@@ -1,19 +1,25 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AdminGuard implements CanActivate {
-  constructor(private auth: AuthService, private router: Router) {}
+  constructor(private authService: AuthService, private router: Router, private toastr: ToastrService) {}
 
   canActivate(): boolean {
-    if (this.auth.isAdmin()) {
+    const isLoggedIn = this.authService.isLoggedIn();
+    const role = localStorage.getItem('role');
+
+    if (isLoggedIn && role === 'admin') {
       return true;
     }
-    // If not admin, redirect to login
-    this.router.navigate(['/auth/login']);
+
+    this.toastr.error('You are not authorized to access this page');
+    this.router.navigate(['/']);
     return false;
   }
 }
+

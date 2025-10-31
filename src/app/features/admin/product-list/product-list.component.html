@@ -1,3 +1,4 @@
+<app-admin-navbar></app-admin-navbar>
 <div class="manage-products">
   <!-- Top Header -->
   <div class="top-bar">
@@ -6,15 +7,13 @@
     <div class="actions">
       <!-- Category Filter -->
       <select [(ngModel)]="selectedCategory" (change)="applyFilter()" class="category-filter">
-        <option value="">All Categories</option>
+        <!-- <option value="">All Categories</option> -->
         <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
       </select>
-
       <!-- Add Product -->
       <button routerLink="/admin/add-product" class="add-btn">+ Add Product</button>
     </div>
   </div>
-
   <!-- Products Table -->
   <div class="table-container">
     <table>
@@ -35,7 +34,6 @@
           <th>Actions Delete</th>
         </tr>
       </thead>
-
       <tbody>
         <tr *ngFor="let p of filteredProducts">
           <td>{{ p.id }}</td>
@@ -58,7 +56,6 @@
         </tr>
       </tbody>
     </table>
-
     <!-- If no products match -->
     <p *ngIf="filteredProducts.length === 0" class="no-products">
       No products found for this category.

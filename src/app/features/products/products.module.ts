@@ -7,6 +7,7 @@ import { DetailComponent } from './detail/detail.component';
 
 import { SharedModule } from 'src/app/shared/shared.module';
 import { RouterModule } from '@angular/router';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 
 
@@ -14,6 +15,7 @@ import { RouterModule } from '@angular/router';
   declarations: [
     ListComponent,
     DetailComponent,
+    
    
 
   ],
@@ -21,7 +23,8 @@ import { RouterModule } from '@angular/router';
     CommonModule,
     ProductsRoutingModule,
     SharedModule,
-    RouterModule
+    RouterModule,
+    NgxPaginationModule,
   ],
   exports: [
     ListComponent,

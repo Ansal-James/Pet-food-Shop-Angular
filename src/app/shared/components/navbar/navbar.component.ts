@@ -11,7 +11,7 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class NavbarComponent {
   constructor(public auth: AuthService, private router: Router, private toastr: ToastrService) {}
-
+  cartItemCount: number = 1;
   get isLoggedIn() {
     return this.auth.isLoggedIn();
   }

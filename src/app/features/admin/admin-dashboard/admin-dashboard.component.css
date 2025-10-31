@@ -1,114 +1,169 @@
-.admin-nav {
-  display: flex;
-  gap: 20px;
-  background: #3f51b5;
-  padding: 12px 20px;
-  border-radius: 10px;
-  justify-content: center;
-}
-
-.admin-nav a {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 500;
-  transition: 0.3s;
-}
-
-.admin-nav a:hover {
-  text-decoration: underline;
-}
-
-
-
+/* Dashboard Container */
 .dashboard-container {
-  padding: 30px;
   max-width: 1200px;
   margin: 0 auto;
+  padding: 30px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-h1 {
+/* Main Title */
+.dashboard-container h1 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 30px;
   text-align: center;
-  color: #2d2d2d;
-  margin-bottom: 25px;
+  font-weight: 600;
 }
 
+/* Stats Cards Container */
 .stats-cards {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
-  justify-content: center;
   margin-bottom: 40px;
-  flex-wrap: wrap;
 }
 
+/* Card Base Styles */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Stat Cards */
 .card.stat {
-  background: #fff;
-  border-radius: 15px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
-  width: 220px;
   text-align: center;
-  padding: 20px;
-  transition: 0.3s;
-}
-
-.card.stat:hover {
-  transform: translateY(-4px);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
 }
 
 .card.stat h2 {
-  color: #3f51b5;
-  font-size: 2.5rem;
-  margin: 0;
+  font-size: 3rem;
+  margin: 0 0 10px 0;
+  font-weight: 700;
 }
 
 .card.stat p {
-  color: #666;
+  font-size: 1.1rem;
+  margin: 0;
+  opacity: 0.9;
   font-weight: 500;
 }
 
+/* Dashboard Sections */
 .dashboard-sections {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
   gap: 25px;
 }
 
+/* Recent Cards */
 .card.recent {
-  background: #fff;
-  border-radius: 15px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-  padding: 20px;
+  background: white;
 }
 
 .card.recent h3 {
-  color: #3f51b5;
-  margin-bottom: 15px;
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin: 0 0 20px 0;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #667eea;
+  font-weight: 600;
 }
 
+/* List Styles */
 .card.recent ul {
   list-style: none;
   padding: 0;
-  margin: 0 0 15px 0;
+  margin: 0 0 20px 0;
 }
 
 .card.recent ul li {
-  padding: 8px 0;
-  border-bottom: 1px solid #eee;
-  color: #333;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
 }
 
-.card.recent ul li:last-child {
-  border-bottom: none;
+.card.recent ul li:hover {
+  background: #e9ecef;
+  transform: translateX(5px);
 }
 
+.card.recent ul li strong {
+  color: #2c3e50;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Button Styles */
 .btn {
   display: inline-block;
-  padding: 8px 16px;
-  background: #3f51b5;
-  color: #fff;
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
   text-decoration: none;
   border-radius: 8px;
-  transition: background 0.3s;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
 }
 
 .btn:hover {
-  background: #2d3fa3;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 20px 15px;
+  }
+
+  .dashboard-container h1 {
+    font-size: 2rem;
+  }
+
+  .stats-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .card.stat h2 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-container h1 {
+    font-size: 1.75rem;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .card.recent h3 {
+    font-size: 1.25rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
 }

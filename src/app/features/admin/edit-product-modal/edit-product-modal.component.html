@@ -1,0 +1,124 @@
+<h2 mat-dialog-title>Edit Product</h2>
+
+<div mat-dialog-content>
+  <form #editForm="ngForm">
+    <div class="form-group">
+      <label>Name</label>
+      <input
+        [(ngModel)]="data.name"
+        name="name"
+        required
+        class="form-control"
+        placeholder="Enter product name"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <input
+        [(ngModel)]="data.category"
+        name="category"
+        required
+        class="form-control"
+        placeholder="Enter category"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Brand</label>
+      <input
+        [(ngModel)]="data.brand"
+        name="brand"
+        class="form-control"
+        placeholder="Enter brand"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Weight</label>
+      <input
+        [(ngModel)]="data.weight"
+        name="weight"
+        class="form-control"
+        placeholder="Enter weight"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Price</label>
+      <input
+        type="number"
+        [(ngModel)]="data.price"
+        name="price"
+        required
+        class="form-control"
+        placeholder="Enter price"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Stock</label>
+      <input
+        type="number"
+        [(ngModel)]="data.stock"
+        name="stock"
+        class="form-control"
+        placeholder="Enter stock"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>SKU</label>
+      <input
+        [(ngModel)]="data.sku"
+        name="sku"
+        class="form-control"
+        placeholder="Enter SKU"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Rating</label>
+      <input
+        type="number"
+        [(ngModel)]="data.rating"
+        name="rating"
+        class="form-control"
+        step="0.1"
+        placeholder="Enter rating (0–5)"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea
+        [(ngModel)]="data.description"
+        name="description"
+        rows="3"
+        class="form-control"
+        placeholder="Enter description"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Image URL</label>
+      <input
+        [(ngModel)]="data.image"
+        name="image"
+        class="form-control"
+        placeholder="Enter image URL"
+      />
+    </div>
+
+    <div class="preview" *ngIf="data.image">
+      <p>Image Preview:</p>
+      <img [src]="data.image" alt="Preview" class="preview-img" />
+    </div>
+  </form>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-flat-button color="primary" (click)="onSave()">Save</button>
+</div>
+

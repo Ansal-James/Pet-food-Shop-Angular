@@ -8,6 +8,10 @@ import { ProductFormComponent } from './product-form/product-form.component';
 import { ProductListComponent } from './product-list/product-list.component';
 import { UserDetailsComponent } from './user-details/user-details.component';
 import { UserListComponent } from './user-list/user-list.component';
+import { EditProductModalComponent } from './edit-product-modal/edit-product-modal.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { AdminNavbarComponent } from './admin-navbar/admin-navbar.component';
 
 
 
@@ -17,13 +21,17 @@ import { UserListComponent } from './user-list/user-list.component';
     ProductFormComponent,
     ProductListComponent,
     UserDetailsComponent,
-    UserListComponent
+    UserListComponent,
+    EditProductModalComponent,
+    AdminNavbarComponent
   ],
   imports: [
     CommonModule,
     AdminRoutingModule,
     AuthModule,
-    FormsModule
+    FormsModule,
+    MatDialogModule,
+    MatButtonModule
   ]
 })
 export class AdminModule { }

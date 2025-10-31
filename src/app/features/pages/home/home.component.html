@@ -4,7 +4,7 @@
 <section class="hero" id="home">
   <!-- Background Video -->
   <video autoplay muted loop playsinline class="hero-video">
-    <source src="assets/background/background2.mp4" type="video/mp4">
+    <source src="assets/background/back.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
 
@@ -15,8 +15,8 @@
       <h1>Premium Nutrition for Your Beloved Pets</h1>
       <p>Discover the finest selection of pet food, treats, and supplements. We provide only the best quality nutrition to keep your furry friends happy and healthy.</p>
       <div class="hero-buttons">
-        <button class="btn-primary" routerLink="/products/list" routerLinkActive="active">Shop Now</button>
-        <button class="btn-secondary">Learn More</button>
+        <button class="btn-primary" routerLink="/products" routerLinkActive="active">Shop Now</button>
+        <button class="btn-secondary" routerLink="/pages/about" routerLinkActive="active">Learn More</button>
       </div>
     </div>
   </div>
@@ -60,26 +60,34 @@
             <p>Find the perfect food for your pet</p>
         </div>
         <div class="categories-grid">
-            <div class="category-card">
-                <div class="category-icon">🐕</div>
-                <h3>Dog Food</h3>
-                <p>Complete nutrition for dogs of all sizes and ages</p>
-            </div>
-            <div class="category-card">
-                <div class="category-icon">🐈</div>
-                <h3>Cat Food</h3>
-                <p>Premium meals designed for feline health</p>
-            </div>
-            <div class="category-card">
-                <div class="category-icon">🐦</div>
-                <h3>Bird Food</h3>
-                <p>Complete nutrition for Birds of all speiciuos and ages</p>
-            </div>
-            <div class="category-card">
-                <div class="category-icon">🐟</div>
-                <h3>Fish Food</h3>
-                <p>Complete nutrition for Fish of all breads and varites</p>
-            </div>
+            <a [routerLink]="['/products/category', 'dog-food']">
+                <div class="category-card">
+                    <div class="category-icon">🐕</div>
+                    <h3>Dog Food</h3>
+                    <p>Complete nutrition for dogs of all sizes and ages</p>
+                </div>
+            </a>
+            <a [routerLink]="['/products/category', 'cat-food']">
+                <div class="category-card">
+                    <div class="category-icon">🐈</div>
+                    <h3>Cat Food</h3>
+                    <p>Premium meals designed for feline health</p>
+                </div>
+            </a>
+            <a [routerLink]="['/products/category', 'bird-food']">
+                <div class="category-card">
+                    <div class="category-icon">🐦</div>
+                    <h3>Bird Food</h3>
+                    <p>Complete nutrition for Birds of all speiciuos and ages</p>
+                </div>
+            </a>
+            <a [routerLink]="['/products/category', 'fish-food']">
+                <div class="category-card">
+                    <div class="category-icon">🐟</div>
+                    <h3>Fish Food</h3>
+                    <p>Complete nutrition for Fish of all breads and varites</p>
+                </div>
+            </a>
             <div class="category-card">
                 <div class="category-icon">🦴</div>
                 <h3>Treats & Snacks</h3>
@@ -140,7 +148,7 @@
     <section class="cta">
         <h2>Ready to Give Your Pet the Best?</h2>
         <p>Join thousands of happy pet parents who trust PawStore for their pet's nutrition</p>
-        <button>Start Shopping Now</button>
+        <button routerLink="/products" routerLinkActive="active">Start Shopping Now</button>
     </section>
 
 

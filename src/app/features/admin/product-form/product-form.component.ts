@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
+
 @Component({
   selector: 'app-product-form',
   templateUrl: './product-form.component.html',
@@ -7,6 +8,7 @@ import { NgForm } from '@angular/forms';
 })
 export class ProductFormComponent {
   product = {
+    id: 0, // ✅ Added id field
     name: '',
     image: '',
     category: '',
@@ -32,8 +34,11 @@ export class ProductFormComponent {
 
   onSubmit(form: NgForm) {
     if (form.valid) {
-      // Save to localStorage (or API later)
       const products = JSON.parse(localStorage.getItem('products') || '[]');
+
+      // ✅ Generate unique ID for each product
+      this.product.id = Date.now();
+
       products.push({ ...this.product });
       localStorage.setItem('products', JSON.stringify(products));
 
@@ -45,6 +50,7 @@ export class ProductFormComponent {
   resetForm(form: NgForm) {
     form.resetForm();
     this.product = {
+      id: 0, // ✅ reset id as well
       name: '',
       image: '',
       category: '',

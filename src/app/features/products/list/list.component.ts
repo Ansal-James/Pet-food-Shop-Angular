@@ -1,14 +1,3 @@
-// import { Component } from '@angular/core';
-
-// @Component({
-//   selector: 'app-list',
-//   templateUrl: './list.component.html',
-//   styleUrls: ['./list.component.css']
-// })
-// export class ListComponent {
-
-// }
-
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Product } from 'src/app/core/models/product.model';
@@ -26,7 +15,7 @@ export class ListComponent implements OnInit {
 
   products!: Product[];
   page: number = 1;
-  itemsPerPage: number = 8;
+  itemsPerPage: number = 12;
   selectedCategory: string = 'All';
 
   // 🐾 Map slugs to category names (must match product.category exactly)
@@ -36,10 +25,10 @@ export class ListComponent implements OnInit {
     'bird-food': 'Bird Food',
     'fish-food': 'Fish Food'
   };
+ 
 
   ngOnInit() {
-    // Get all products
-    this.products = this.productService.getProducts();
+    this.loadProducts();
 
     // Subscribe to route changes
     this.route.paramMap.subscribe(params => {
@@ -54,7 +43,20 @@ export class ListComponent implements OnInit {
     });
   }
 
+  /** ✅ Load products from localStorage (fallback to ProductService if empty) */
+  loadProducts() {
+    const storedProducts = JSON.parse(localStorage.getItem('products') || '[]');
+    if (storedProducts.length > 0) {
+      this.products = storedProducts;
+    } else {
+      // fallback — if nothing in localStorage
+      this.products = this.productService.getProducts();
+      localStorage.setItem('products', JSON.stringify(this.products));
+    }
+  }
+
   viewDetails(id: number): void {
+      console.log("Navigating to product:", id);
     this.router.navigate(['/products', id]);
   }
 
@@ -77,6 +79,7 @@ export class ListComponent implements OnInit {
     return 'stock-out';
   }
 
+  /** ✅ Filter products by selected category */
   get filteredProducts(): Product[] {
     if (this.selectedCategory === 'All') return this.products;
     return this.products.filter(

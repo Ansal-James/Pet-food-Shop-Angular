@@ -1071,13 +1071,22 @@ export class ProductService {
     localStorage.setItem(this.productsKey, JSON.stringify(products));
     this.product$.next(products);
   }
-
-  getProducts(){
-    return this.products;
+getProducts(): Product[] {
+  const stored = localStorage.getItem(this.productsKey);
+  if (stored) {
+    this.products = JSON.parse(stored);
   }
-  getProductsById(id:number){
-    return this.products.find(p=>p.id===id)!;
-  }
+  return this.products;
+}
+// getProducts(): Product[] {
+//   const storedProducts = JSON.parse(localStorage.getItem(this.productsKey) || '[]');
+//   return storedProducts.length > 0 ? storedProducts : this.products;
+// }
+getProductsById(id: number): Product | undefined {
+  const storedProducts = JSON.parse(localStorage.getItem(this.productsKey) || '[]');
+  const allProducts = storedProducts.length > 0 ? storedProducts : this.products;
+  return allProducts.find((p: Product) => p.id === id);
+}
   private getStoredProducts(): Product[] {
     const data = localStorage.getItem(this.productsKey);
     return data ? JSON.parse(data) : [];

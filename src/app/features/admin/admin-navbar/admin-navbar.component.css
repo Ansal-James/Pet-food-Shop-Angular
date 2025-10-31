@@ -1,0 +1,154 @@
+/* Admin Navigation Bar */
+.admin-nav {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo Section */
+.logo h2 {
+  color: white;
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Navigation Links Section */
+.nav-sections {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-sections a {
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-sections a::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: white;
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav-sections a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.nav-sections a:hover::before {
+  width: 80%;
+}
+
+/* Active Link Style */
+.nav-sections a.active {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Logout Button */
+.logout {
+  display: flex;
+  align-items: center;
+}
+
+.btn-logout {
+  background: white;
+  color: #667eea;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-logout:hover {
+  background: #f8f9fa;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-logout:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .admin-nav {
+    padding: 15px 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .logo h2 {
+    font-size: 1.5rem;
+  }
+
+  .nav-sections {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .nav-sections a {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+
+  .logout {
+    margin-left: auto;
+  }
+
+  .btn-logout {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-nav {
+    padding: 12px 15px;
+  }
+
+  .logo h2 {
+    font-size: 1.25rem;
+  }
+
+  .nav-sections {
+    gap: 10px;
+  }
+
+  .nav-sections a {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .btn-logout {
+    padding: 6px 15px;
+    font-size: 0.85rem;
+  }
+}

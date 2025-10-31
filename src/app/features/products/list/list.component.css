@@ -227,3 +227,120 @@
     grid-template-columns: 1fr;
   }
 }
+
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+
+}
+.pagination-container ::ng-deep .pagination {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+.pagination-container ::ng-deep .pagination li {
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #B77466;
+  color: #B77466;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.pagination-container ::ng-deep .pagination li:hover {
+  background: #B77466;
+  color: white;
+}
+.pagination-container ::ng-deep .pagination li.active {
+  background: #B77466;
+  color: white;
+  border: none;
+}
+.pagination-container ::ng-deep .pagination li.disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.pagination-container ::ng-deep .pagination li.disabled:hover {
+  background: none;
+  color: #B77466;
+} 
+.pagination-container ::ng-deep .pagination li:first-child,
+.pagination-container ::ng-deep .pagination li:last-child {
+  font-size: 18px;
+} 
+.pagination-container ::ng-deep .pagination li:first-child:hover,
+.pagination-container ::ng-deep .pagination li:last-child:hover { 
+  background: #B77466;
+  color: white;
+} 
+.pagination-container ::ng-deep .pagination li:first-child.disabled,
+.pagination-container ::ng-deep .pagination li:last-child.disabled {  
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.pagination-container ::ng-deep .pagination li:first-child.disabled:hover,
+.pagination-container ::ng-deep .pagination li:last-child.disabled:hover {  
+  background: none;
+  color: #B77466;
+} 
+.pagination-container ::ng-deep .pagination li ellipsis {
+  cursor: default;
+  border: none;
+}   
+.pagination-container ::ng-deep .pagination li ellipsis:hover {
+  background: none;
+  color: #B77466;
+} 
+.pagination-container ::ng-deep .pagination li ellipsis.disabled {
+  cursor: default;
+  opacity: 0.5;
+} 
+.pagination-container ::ng-deep .pagination li ellipsis.disabled:hover {
+  background: none;
+  color: #B77466;
+} 
+.pagination-controls ::ng-deep .pagination-previous,
+.pagination-controls ::ng-deep .pagination-next {
+  font-size: 18px;
+} 
+.pagination-controls ::ng-deep .pagination-previous.disabled,
+.pagination-controls ::ng-deep .pagination-next.disabled {  
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.pagination-controls ::ng-deep .pagination-previous.disabled:hover,
+.pagination-controls ::ng-deep .pagination-next.disabled:hover {  
+  background: none;
+  color: #B77466;
+} 
+.pagination-controls ::ng-deep .pagination-previous:hover,
+.pagination-controls ::ng-deep .pagination-next:hover {
+  background: #B77466;
+  color: white;
+} 
+.pagination-controls ::ng-deep .pagination-previous,
+.pagination-controls ::ng-deep .pagination-next {
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #B77466;
+  color: #B77466;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.pagination-controls ::ng-deep .pagination-previous:hover,
+.pagination-controls ::ng-deep .pagination-next:hover {
+  background: #B77466;
+  color: white;
+} 
+.pagination-controls ::ng-deep .pagination-previous.disabled,
+.pagination-controls ::ng-deep .pagination-next.disabled {  
+  cursor: not-allowed;
+  opacity: 0.5;
+} 
+.pagination-controls ::ng-deep .pagination-previous.disabled:hover,
+.pagination-controls ::ng-deep .pagination-next.disabled:hover {  
+  background: none;
+  color: #B77466;
+} 

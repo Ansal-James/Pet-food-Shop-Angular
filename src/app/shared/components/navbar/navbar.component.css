@@ -124,5 +124,27 @@
   background: #f5f2ef;
   color: #B77466;
 }
-
-
+.cart-button {
+  position: relative;
+  padding: 0.6rem 1rem;
+  background: white;
+  border: 2px solid #667eea;
+  border-radius: 6px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #d32f2f;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 10px;
+  min-width: 20px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
