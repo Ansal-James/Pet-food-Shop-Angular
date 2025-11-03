@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 import { Product } from 'src/app/core/models/product.model';
 import { Cart } from 'src/app/core/services/cart.service';
@@ -18,7 +19,7 @@ export class CheckoutComponent implements OnInit {
     payment: ''
   };
 
-  constructor(private cartService: Cart, private router: Router) {}
+  constructor(private cartService: Cart, private router: Router, private toastr: ToastrService) {}
 
   ngOnInit(): void {
     this.cartItems = this.cartService.getCartItems();
@@ -29,15 +30,23 @@ export class CheckoutComponent implements OnInit {
     this.totalAmount = this.cartItems.reduce((sum, item) => sum + item.price, 0);
   }
 
-  placeOrder() {
-    if (!this.checkoutData.name || !this.checkoutData.address || !this.checkoutData.payment) {
-      alert('Please fill all fields before placing the order!');
-      return;
-    }
-
-    // In a real app, this would go to backend API
-    alert(`🎉 Order placed successfully for ₹${this.totalAmount}!`);
-    this.cartService.clearCart();
-    this.router.navigate(['/pages/home']);
+placeOrder() {
+  if (!this.checkoutData.name || !this.checkoutData.address || !this.checkoutData.payment) {
+    this.toastr.warning('Please fill all fields before placing the order!', 'Incomplete Details', {
+      timeOut: 3000,
+      positionClass: 'toast-top-center',
+    });
+    return;
+  }else {
+      this.toastr.success(`🎉 Order placed successfully for ₹${this.totalAmount}!`, 'Order Successful', {
+      timeOut: 3000,
+      positionClass: 'toast-top-center',
+      toastClass: 'toast-success-green ngx-toastr', 
+    });
   }
+
+  this.cartService.clearCart();
+  this.router.navigate(['/pages/home']);
+}
+
 }

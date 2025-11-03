@@ -15,7 +15,7 @@ export class Cart {
     return user ? `cart_${user.email}` : `cart_guest`;
   }
 
-  //Get cart items for that specific user
+  // Get cart items for that specific user
   getCartItems(): any[] {
     const cartKey = this.getCartKey();
     return JSON.parse(localStorage.getItem(cartKey) || '[]');
@@ -34,7 +34,7 @@ export class Cart {
     }
 
     localStorage.setItem(cartKey, JSON.stringify(cart));
-    this.cartSubject.next(cart);
+    this.cartSubject.next([...cart]); // ✅ emit new array
   }
 
   //  Remove item
@@ -43,7 +43,7 @@ export class Cart {
     let cart = this.getCartItems();
     cart = cart.filter(i => i.id !== itemId);
     localStorage.setItem(cartKey, JSON.stringify(cart));
-    this.cartSubject.next(cart);
+    this.cartSubject.next([...cart]); // ✅ new array
   }
 
   //  Update item
@@ -52,17 +52,17 @@ export class Cart {
     const cart = this.getCartItems();
     const index = cart.findIndex(i => i.id === item.id);
     if (index !== -1) {
-      cart[index] = item;
+      cart[index] = { ...item }; // ✅ new object
     }
 
     localStorage.setItem(cartKey, JSON.stringify(cart));
-    this.cartSubject.next(cart);
+    this.cartSubject.next([...cart]); // ✅ new array reference
   }
 
   // Reload correct user cart
   reloadCart() {
     const items = this.getCartItems();
-    this.cartSubject.next(items);
+    this.cartSubject.next([...items]); // ✅ make sure it’s new
   }
 
   // Clear only current user's cart
@@ -73,7 +73,7 @@ export class Cart {
     } else {
       localStorage.setItem(cartKey, JSON.stringify([]));
     }
-    this.cartSubject.next([]);
+    this.cartSubject.next([]); // ✅ fine as is
   }
 
   // Total item count

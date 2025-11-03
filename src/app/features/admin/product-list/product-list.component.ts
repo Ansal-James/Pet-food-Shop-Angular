@@ -3,7 +3,9 @@ import { Router } from '@angular/router';
 import { Product } from 'src/app/core/models/product.model';
 import { ProductService } from 'src/app/core/services/product.service';
 import { MatDialog } from '@angular/material/dialog';
-import { EditProductModalComponent } from '../edit-product-modal/edit-product-modal.component'; // ✅ import modal
+import { EditProductModalComponent } from '../edit-product-modal/edit-product-modal.component';
+import { ToastrService } from 'ngx-toastr';
+import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component'; 
 
 @Component({
   selector: 'app-product-list',
@@ -13,7 +15,8 @@ import { EditProductModalComponent } from '../edit-product-modal/edit-product-mo
 export class ProductListComponent implements OnInit {
   private router = inject(Router);
   private productService = inject(ProductService);
-  private dialog = inject(MatDialog); // ✅ inject MatDialog
+  private dialog = inject(MatDialog);
+  private toastr = inject(ToastrService);
 
   products: Product[] = [];
   filteredProducts: Product[] = [];
@@ -23,16 +26,19 @@ export class ProductListComponent implements OnInit {
   ngOnInit(): void {
     this.loadProducts();
   }
+
   loadProducts() {
     const storedProducts = JSON.parse(localStorage.getItem('products') || '[]');
     this.products = storedProducts;
     this.extractCategories();
     this.applyFilter();
   }
+
   extractCategories() {
     const uniqueCategories = new Set(this.products.map((p) => p.category));
     this.categories = ['All', ...uniqueCategories];
   }
+
   applyFilter() {
     if (this.selectedCategory === 'All') {
       this.filteredProducts = this.products;
@@ -42,14 +48,15 @@ export class ProductListComponent implements OnInit {
       );
     }
   }
-  // ✅ Modified Edit function to open modal
+
+  // ✅ Edit modal with success toast
   editProduct(id: number) {
     const product = this.products.find((p) => p.id === id);
     if (!product) return;
 
     const dialogRef = this.dialog.open(EditProductModalComponent, {
       width: '600px',
-      data: { ...product }, // send a copy of the product
+      data: { ...product },
     });
 
     dialogRef.afterClosed().subscribe((result) => {
@@ -57,22 +64,43 @@ export class ProductListComponent implements OnInit {
         const index = this.products.findIndex((p) => p.id === id);
         this.products[index] = result;
 
-        // Save updated list to localStorage
         localStorage.setItem('products', JSON.stringify(this.products));
-
-        // Refresh displayed products
         this.applyFilter();
 
-        // alert('✅ Product updated successfully!');
+        this.toastr.success('✅ Product updated successfully!', 'Updated', {
+          timeOut: 3000,
+          positionClass: 'toast-bottom-right',
+          toastClass: 'toast-success-green ngx-toastr',
+        });
       }
     });
   }
+
+  // ✅ Delete product with confirmation modal and success toast
   deleteProduct(id: number) {
-    if (confirm('Are you sure you want to delete this product?')) {
-      this.products = this.products.filter((p) => p.id !== id);
-      localStorage.setItem('products', JSON.stringify(this.products));
-      this.applyFilter();
-      alert('✅ Product deleted successfully!');
-    }
+    const product = this.products.find((p) => p.id === id);
+    if (!product) return;
+
+    const dialogRef = this.dialog.open(ConfirmModalComponent, {
+      width: '400px',
+      data: {
+        title: 'Confirm Delete',
+        message: `Are you sure you want to delete "${product.name}"?`,
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((confirmed) => {
+      if (confirmed) {
+        this.products = this.products.filter((p) => p.id !== id);
+        localStorage.setItem('products', JSON.stringify(this.products));
+        this.applyFilter();
+
+        this.toastr.success('✅ Product deleted successfully!', 'Deleted', {
+          timeOut: 3000,
+          positionClass: 'toast-bottom-right',
+          toastClass: 'toast-success-green ngx-toastr',
+        });
+      }
+    });
   }
 }

@@ -1,24 +1,28 @@
 /* You can add global styles to this file, and also import other style files */
  * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow-x: hidden;
-        }
-
-.toast-container .ngx-toastr {
-  background-color: #e8d01b !important;
-  color: #ff0b03 !important;
-  font-size: 16px;
-  border-radius: 8px;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
 }
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
-
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+/* Custom green success toast */
+.toast-success-green.ngx-toastr {
+  background-color: #28a745;
+  color: #fff;
+  font-weight: 600 ;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+  padding: 14px 18px;
+}
+.toast-success-green.ngx-toastr .toast-title {
+  font-weight: 700;
+}
+.toast-success-green.ngx-toastr .toast-message {
+  font-size: 15px;
+}
 a{
     text-decoration: none;
     color: inherit;

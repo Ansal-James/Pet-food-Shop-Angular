@@ -12,6 +12,7 @@ import { EditProductModalComponent } from './edit-product-modal/edit-product-mod
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { AdminNavbarComponent } from './admin-navbar/admin-navbar.component';
+import { ConfirmModalComponent } from './confirm-modal/confirm-modal.component';
 
 
 
@@ -23,7 +24,8 @@ import { AdminNavbarComponent } from './admin-navbar/admin-navbar.component';
     UserDetailsComponent,
     UserListComponent,
     EditProductModalComponent,
-    AdminNavbarComponent
+    AdminNavbarComponent,
+    ConfirmModalComponent
   ],
   imports: [
     CommonModule,

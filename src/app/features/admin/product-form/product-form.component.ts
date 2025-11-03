@@ -1,5 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { NgForm } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-product-form',
@@ -7,8 +8,10 @@ import { NgForm } from '@angular/forms';
   styleUrls: ['./product-form.component.css'],
 })
 export class ProductFormComponent {
+  constructor(private toastr: ToastrService) {}
+
   product = {
-    id: 0, // ✅ Added id field
+    id: 0,
     name: '',
     image: '',
     category: '',
@@ -42,15 +45,27 @@ export class ProductFormComponent {
       products.push({ ...this.product });
       localStorage.setItem('products', JSON.stringify(products));
 
-      alert('✅ Product saved successfully!');
+      // ✅ Success toast instead of alert
+      this.toastr.success('✅ Product saved successfully!', 'Success', {
+        timeOut: 3000,
+        positionClass: 'toast-bottom-right',
+        toastClass: 'toast-success-green ngx-toastr', // ✅ use your green style
+      });
+
       this.resetForm(form);
+    } else {
+      // ⚠️ Warning toast for incomplete form
+      this.toastr.warning('Please fill all required fields.', 'Form Incomplete', {
+        timeOut: 3000,
+        positionClass: 'toast-bottom-right',
+      });
     }
   }
 
   resetForm(form: NgForm) {
     form.resetForm();
     this.product = {
-      id: 0, // ✅ reset id as well
+      id: 0,
       name: '',
       image: '',
       category: '',
